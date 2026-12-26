@@ -41,107 +41,197 @@
 \DeclareMathOperator{\Var}{Var}
 \title{A continuum charge-transport index for the lowest Landau level}
 \author{}
-\date{Working note, 7 November 2026}
+\date{Working note, revised 25 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a continuum version of the charge-transport argument of
-Bachmann--Bols--De Roeck--Fraas, arXiv:1810.07351.
-The arrangement of the argument is retained: spatial and charge data,
-an index theorem, verification from a spectral gap, examples, and the
-boundary-factorization proof.  A finite-rank formulation is proved as
-well, using a determinant instead of the phase of a single state.
-The lowest Landau level is included in the ordinary continuum fermion
-space, and particles outside it are assigned an auxiliary energy
-proportional to the volume.  Rapid physical-space locality of the
-interaction and Gaussian projection kernels supply locality, while physical
-regional particle numbers retain integer spectra.  The construction
-uses no localized orthonormal basis and no discrete tight frame.
-The low-energy sector is a band of \(d\) states with width at most
-\(w\), separated from higher states by a uniform gap \(\gamma>w\).
-Exact degeneracy is not assumed; exponentially small splitting is
-included.  The interaction has a uniformly bounded, neutral LLL density
-with local ambient approximants whose errors decay faster than every
-power of the radius.  No bound on its polynomial degree or coefficients
-is imposed.  An extensive auxiliary penalty preserves the band even at
-saturation; periodicity of the LLL number evolution prevents this penalty
-from spoiling the macroscopic propagation estimates.  Neither positivity,
-zero ground energy, nor a particle-removal estimate is needed.
-Magnetic translation gives the constraint
-\(dn_\sigma/N_\phi\in\mathbb Z+O(L^{-\infty})\), where \(d\)
-is the rank of this band in the selected spin-number sector.
-At balanced rational filling \(\nu=p/q\) in lowest terms,
-\(d\) is a multiple of \(2q/\gcd(p,2)\): this is \(2q\)
-for odd \(p\), and \(q\) for even \(p\).
-The same divisibility holds for the full low-energy band at fixed total
-particle number when the Hamiltonian has spin-exchange symmetry.
-With full \(\mathrm{SU}(2)\) symmetry, such a band consists entirely
-of spin singlets for all sufficiently large tori.
-Appendices derive the required kernel, propagation, and spectral-filter
-estimates.
-No gap at nonzero boundary twist or local accessibility of the first
-excited state is assumed.
+We prove a continuum charge-transport index for the lowest Landau
+level and apply it to magnetic translation on rectangular tori of
+bounded aspect ratio.  Consider a magnetic-translation-invariant
+Hamiltonian with bounded neutral interaction densities admitting
+local approximations with rapidly decaying errors.  Suppose the
+lowest \(d\) states in a fixed spin-number sector are separated
+from the rest by a uniform gap,
+with \(d\) independent of size.  We impose no bound on the energy
+spread of these states.  For each spin, \(dn_\sigma/N_\phi\) is
+an integer on all sufficiently large tori.  At balanced filling
+\(\nu=p/q\) in lowest terms, \(2q/\gcd(p,2)\) divides \(d\).
+The same divisor applies at fixed total particle number with
+spin-exchange symmetry.  With \(\mathrm{SU}(2)\) symmetry the
+band then consists entirely of spin singlets.
+
+We retain the integer-valued physical charges by embedding the
+lowest Landau level in continuum Fock space.  A penalty proportional
+to the area preserves the band, while periodicity of the Landau
+level number evolution controls propagation.  We adapt the
+determinant argument of Bachmann, Bols, De Roeck and Fraas.
+A variational estimate for the energy summed over the band
+separates the two boundary unitaries without a clustering assumption.
+At a rank violating the divisibility condition, the gap is \(o(L^{-1+\epsilon})\) for every \(\epsilon>0\),
+where \(L\) is the shorter side.  Exponential locality gives
+\(O((\log L)/L)\).  Using the ten zero modes of the Haldane--Rezayi
+hollow-core Hamiltonian at balanced half filling, we obtain
+\(E_{11}=O((\log N)/\sqrt N)\) for even particle number \(N\).
+Only the original boundary conditions enter the proof.
 \end{abstract}
 \tableofcontents
 
 \section{Introduction}
 
-The index in \cite{BBDF19} measures charge transported through one of
-two distant boundaries by a charge-conserving unitary.  Its proof
-uses a dressed regional charge, separation of the two boundaries,
-and the periodicity of an integer-valued charge.  Those are the
-ingredients we preserve.  For a low-energy sector of rank \(d>1\), the
-appropriate quantity is an unnormalized trace.  We prove this
-extension explicitly; the determinant formulation is motivated by
-\cite{BBDF21}, but no theorem from either reference is used without
-proof here.  As in the finite-rank formulation of \cite{BBDF21},
-this sector may contain several distinct eigenvalues.  The gap used
-in the proof is above the entire sector, rather than between its
-individual levels.
+How many low-energy states can a fractional quantum Hall system
+have on a torus if there is a gap to all other states?  At filling
+\(\nu=p/q\) in the lowest Landau level (LLL), if the magnetic translation symmetry is preserved, the algebra requires every energy
+level to have multiplicity divisible by \(q\) \cite{Haldane85}. Now consider spin-\(1/2\) electrons
+in the LLL at filling, with equal populations of the two spins.
+We will derive a general constraint on the number of low-energy states, if the interactions are short-range and conserve
+\(S^z\).
 
-There are two separate issues in transferring this argument to a
-Landau level.  First, projecting a physical region onto the LLL does
-not give a projection.  Its second quantization therefore need not
-be an integer-valued charge.  Second, a spatially localized phase
-rotation does not preserve the LLL.  We retain the full spatial
-Hilbert space to resolve both issues, and penalize its additional
-modes to preserve the desired low-energy spectrum.
 
-We work with self-adjoint, neutral LLL densities that are uniformly
-bounded on the full Fock space and admit physical local approximants
-with errors smaller than every inverse power of their radius.
-Uniformly bounded field polynomials with Gaussian-local test vectors
-are examples, but neither a degree bound nor a bound on their polynomial
-coefficients is required.  A penalty proportional to the volume
-preserves the selected band using only the extensive norm bound on the
-Hamiltonian, including at saturated fillings.  Its large coefficient
-does not force a large propagation speed in the estimates we need:
-the penalty dynamics factors through the integer-valued LLL number
-operator and can be reduced to a bounded time interval.
+Place \(N\) electrons in the lowest Landau level (LLL) on a
+rectangular torus pierced by \(N_\phi\) flux quanta.  There are
+\(N_\phi\) orbitals for each spin.  Suppose that the interaction
+conserves the numbers \(n_\up,n_\dn\) of electrons of each spin,
+as it does if it conserves charge and \(S^z\).  Write
+\[
+ \nu_\up=\frac{n_\up}{N_\phi},\qquad
+ \nu_\dn=\frac{n_\dn}{N_\phi},\qquad
+ \nu=\nu_\up+\nu_\dn .
+\]
+We assume invariance under the elementary magnetic translation of
+\emph{all} electrons in the \(x\)-direction.
 
-Two further ingredients handle the weaker locality hypothesis.
-Truncating interaction range and evolution time at \(L^{1/3}\)
-gives superpolynomial accuracy across macroscopic buffers.
-Finite LLL rank bounds the regional-charge Fourier bandwidth, allowing
-bounded current approximants without commuting an arbitrary local
-operator with an unbounded charge.  The resulting currents have norm
-\(O(L^3)\), which is sufficient for the index argument.
+ Suppose that the lowest
+\(d\) states are separated from the rest by a gap bounded below
+as both sides of the torus grow at bounded aspect ratio, with \(d\)
+fixed.  For the short-range interactions of Definition~\ref{def:local},
+our filling constraint is
+\[
+ \boxed{\qquad d\nu_\up\in\mathbb Z,\qquad d\nu_\dn\in\mathbb Z
+          \qquad}
+ \qquad\text{on all sufficiently large tori.}
+\]
+This is a Lieb--Schultz--Mattis type constraint on the spectrum.
+It applies, for example, to the nearly degenerate ground states of
+a gapped phase whose degeneracy is split on a finite torus.
+More generally, the only spacing we assume to stay open is
+\(E_{d+1}-E_d\) (Theorem~\ref{thm:filling}).
 
-Only magnetic translations at the original boundary conditions are
-needed.  The auxiliary parameter in the index proof parametrizes
-exponentials of dressed charges; it is not a family of Hamiltonians
-whose spectral gap has to be established.
+For equal populations at \(\nu=p/q\), each spin has filling
+\(p/(2q)\).  Thus \(d\) must be a multiple of \(2q\) for odd
+\(p\) and of \(q\) for even \(p\).  At \(\nu=1/2\) each spin is
+at quarter filling, so \(4\mid d\).
+If one fixes only the total particle number, spin-exchange symmetry
+gives the same constraint on the dimension of the full low-energy
+band.  With full \(\mathrm{SU}(2)\) symmetry every state in such
+a band is a spin singlet for sufficiently large tori
+(Theorem~\ref{thm:spinexchange} and Corollary~\ref{cor:singlet}).
 
-We write \(d\) for the low-energy band rank, reserving \(p,q\)
-for the coprime numerator and denominator of the total filling.
-The general spin-resolved constraint is derived first.  We then
-specialize to balanced populations, discuss the numerator and
-denominator parity, and prove a fixed-total-number version using
-spin-exchange symmetry.  The interaction class covers balanced
-fillings \(0<\nu\le2\), including saturation without an additional
-energy-comparison assumption.  The rank \(d\) is fixed and the gap above the
-band is uniform in the selected number sector.  The exact multiplicity
-of the lowest eigenvalue may be smaller than \(d\).
+The physical observation is that one can translate both spins
+together and count only the up spins crossing a cut.  A translation
+by one orbital spacing sweeps out a strip containing one flux
+quantum.  Its \(N_\phi\) translates tile the torus, so the mean
+number of up spins in the strip, averaged over the \(d\) states,
+is precisely \(\nu_\up\).  Locality and the gap quantize the
+transport summed over these states in integer units, up to an error
+that vanishes faster than any inverse power of the system size.
+This gives the first constraint, and counting down spins gives
+the second.  Only one direction of translation is needed.
+
+
+\subsection{The Haldane--Rezayi state}
+
+We now apply the constraint to the parent Hamiltonian of the Haldane--Rezayi spin-singlet state \cite{HR88}. In terms of Haldane pseudopotentials, the Hamiltonian on the plane is
+\begin{equation}
+    H_{\rm HR}=\sum_{i<j}V_1P_{ij}^{(1)}, \quad V_1>0.
+\end{equation}
+where $P_{ij}^{(m)}$ projects onto relative angular momentum $m$ on the plane. Below we will refer to it as the ``hollow-core" Hamiltonian.
+
+  For even \(N\) and \(N_\phi=2N\),
+the parent Hamiltonian has exactly ten zero-energy ground states
+in the $S^z=0$ sector \cite[Theorem~2.10]{HRtorus}. Since $\nu=1/2$, if there is a gapped Hamiltonian, the ground state degeneracy must be a multiple of $4$. Therefore, these ten states can not account for the entire ground-state manifold of a gapped phase.  Read and Green \cite{RG00} argued that the
+Haldane--Rezayi state lies at a transition between weak and strong
+\(d\)-wave pairing, with gapless bulk excitations.
+Reference~\cite{HRtorus} proved that the gap above the ten zero modes
+closes in the thermodynamic limit.  Here we give a shorter proof and
+use the Gaussian locality of the hollow-core interaction to obtain
+the quantitative bound
+\[
+ 0<E_{11}=E_{12}
+ \le C\,\frac{\log N}{\sqrt N}
+\]
+for sufficiently large even \(N\) at bounded aspect ratio
+(Corollary~\ref{cor:HRgap}).  This leaves open the possibility
+of a gap above a larger collection of states whose energies tend
+to zero.  Twelve is the smallest such number compatible with the
+filling constraint.
+
+\subsection{Proof strategy}
+
+The many-body index of \cite{BBDF19} measures the charge transported
+by a charge-conserving unitary across one of two distant boundaries
+of a region.  To isolate the contribution of one boundary, one
+dresses the regional charge by corrections localized near the two
+boundaries.  The integer spectrum of the original charge makes the
+corresponding phase rotation \(2\pi\)-periodic.  For a band of rank
+\(d>1\), we follow \cite{BBDF21} and take the determinant of a
+unitary compressed to the band.  This accounts for the unnormalized
+trace in the transport formula.
+
+The key step is to show that if the product of two unitaries
+localized near opposite boundaries preserves the low-energy band,
+then each factor separately preserves it, up to small errors.
+Reference~\cite{HRtorus} uses clustering for this step.  Our argument
+is variational (Lemma~\ref{lem:factors}).  A sector-preserving
+unitary cannot lower the sum of the energies of the lowest \(d\)
+orthonormal states.  By locality, the change in this sum under the
+product is the sum of the changes under the two factors, up to a
+rapidly decreasing error.  Since the product preserves the band,
+the two nonnegative changes must each be small.  The gap above the
+band then bounds the transitions out of it, with no restriction on
+the width \(E_d-E_1\).
+
+Applying the index argument to the LLL requires a choice of regional
+charge that has integer spectrum and is compatible with locality.
+Reference~\cite{HRtorus} counts electrons of one spin in a band of
+Landau-gauge orbitals.  To establish locality, the authors construct
+a redundant, spatially localized Parseval frame for the LLL.  The
+frame embeds the LLL isometrically into a two-dimensional lattice of
+auxiliary fermionic modes, where standard lattice Lieb--Robinson
+bounds apply.
+
+We work directly in the continuum and count electrons of one spin
+in a physical region \(X\) of the torus.  If \(\Pi\) denotes the
+LLL projection, the compressed operator \(\Pi 1_X\Pi\) is generally
+not a projection, so its second quantization need not have integer
+spectrum.  We therefore embed the LLL into the original continuum
+one-particle Hilbert space and use the physical charge on the full
+Fock space.  The local phase rotations generated by this charge can
+take states out of the LLL.
+
+To preserve the low-energy band and the gap above it, we assign an
+energy penalty proportional to the area of the torus to each particle
+outside the LLL.  The extensive norm bound on the Hamiltonian
+suffices for this choice, even at saturated fillings.  For neutral
+observables the penalty acts through a rotation generated by the
+LLL number operator.  Its integer spectrum allows us to reduce the
+rotation angle modulo \(2\pi\), so the large coefficient of the
+penalty does not enter the propagation speed.
+
+We assume that the self-adjoint, neutral LLL interaction densities
+are uniformly bounded on the full Fock space and admit approximations
+supported in balls of radius \(r\) with errors decaying faster than
+any inverse power of \(r\).  Truncating the interaction range and
+evolution time at \(L^{1/3}\) then gives superpolynomial accuracy
+across macroscopic distances.  The finite rank of the LLL also
+bounds the Fourier bandwidth of the densities under regional charge
+rotations.  This gives bounded approximants to the boundary currents
+without taking the commutator of an arbitrary local operator with an
+unbounded charge.
+
+Throughout the argument we use magnetic translations at the original
+boundary conditions.  The auxiliary parameter in the index proof
+enters only through exponentials of dressed charges, so we need no
+gap assumption at twisted boundary conditions.
 
 \section{The index theorem and its LLL setting}
 
@@ -204,8 +294,8 @@ An estimate \(A\eqL B\) means
 \(\norm{(A-B)|_{\HH_{\bm n}}}\le C_kL^{-k}\) for every \(k\).
 When a bound is in ambient Fock-space norm we say so explicitly.
 All constants may depend on the fixed density bound, aspect-ratio
-bounds, interaction, band rank, and spectral bounds (including the
-separation margin \(\gamma-w\)), but not on \(L\).
+bounds, interaction, band rank, and the stated spectral lower bound,
+but not on \(L\).
 Polynomial factors in \(L\), and square roots, preserve an
 \(\epsL\) error.
 
@@ -231,8 +321,8 @@ content of the index proof.  The conditions on \(U\) and its
 boundary charge transport correspond to Assumption~2
 (``Charge and locality preserving \(U\)'') of \cite{BBDF21}.
 Here we state the boundary-locality properties needed in the proof
-explicitly, and also include the dressing and clustering hypotheses
-that are established from the spectral gap below.
+explicitly.  We also state the dressing and separation properties
+that follow from the spectral gap and locality below.
 
 \begin{assumption}[Hypotheses of the index theorem]\label{ass:index}
 \leavevmode
@@ -261,11 +351,14 @@ There are also self-adjoint, neutral \(K_\pm^U\), localized in
 \[
  K_\pm^U\eqL U^\dagger K_\pm U.
 \]
-\item For bounded, neutral ambient operators \(A,B\) supported in
-\(S_-,S_+\), respectively, there is a uniform estimate
-\begin{equation}\label{eq:groundcluster}
- \norm{PA(1-P)BP}\le \norm A\,\norm B\,O(L^{-\infty}).
+\item For neutral ambient unitaries \(V_\pm\) supported in
+\(S_\pm\), respectively, the following implication holds uniformly
+in the choice of the factors:
+\begin{equation}\label{eq:separation}
+ [V_-V_+,P]\eqL0\qquad\Longrightarrow\qquad [V_\pm,P]\eqL0 .
 \end{equation}
+For families depending on additional parameters, a uniform error
+in the premise gives a uniform error in the conclusion.
 \end{enumerate}
 \end{assumption}
 
@@ -286,9 +379,8 @@ Consequently the normalized transport
 \end{theorem}
 
 The proof in Section~\ref{sec:proof} follows closely the structure of
-\cite[Section~4]{BBDF19}. For \(d=1\), \eqref{eq:groundcluster} is ordinary connected
-clustering and the calculation concerns a scalar phase, as in that
-paper.  For general \(d\), approximate eigenvector statements become
+\cite[Section~4]{BBDF19}. For \(d=1\) the calculation concerns a
+scalar phase.  For general \(d\), approximate eigenvector statements become
 approximate invariance of \(\Ran P\), and the scalar phase is replaced
 by the determinant of the boundary unitary compressed to \(\Ran P\).
 This finite-rank argument is already used in the proof of
@@ -406,9 +498,8 @@ No extension to a fixed algebraic decay rate is claimed here.
 In the selected all-LLL number sector, list the eigenvalues of
 \(H_{\mathrm{LLL}}\) as \(E_1(L)\le E_2(L)\le\cdots\), counted
 with multiplicity.  There are size-independent constants
-\(d\in\mathbb N\), \(w\ge0\), and \(\gamma>w\) such that
+\(d\in\mathbb N\) and \(\gamma>0\) such that
 \begin{equation}\label{eq:bandhypothesis}
- w_L:=E_d(L)-E_1(L)\le w,\qquad
  \gamma_L:=E_{d+1}(L)-E_d(L)\ge\gamma.
 \end{equation}
 Let \(P\) be the rank-\(d\) spectral projection onto these lowest
@@ -419,15 +510,13 @@ itself has dimension \(d\), use \(E_{d+1}=+\infty\).
 
 We call \(\Ran P\) the low-energy band or sector.  In particular,
 \(d\) is not assumed to be the multiplicity of \(E_1\).
-The condition \(\gamma>w\) separates intraband energy differences
-from transitions across the gap.  It suffices for the filter used
-in Appendix~\ref{app:filters}.  Assumption~1 of \cite{BBDF21}
-uses the stronger condition \(\gamma>2w\) in our notation;
-we do not need that extra factor of two.  If \(w_L\to0\) and the gap above the band stays
-positive, it holds for all sufficiently large sizes after choosing
-a fixed \(w<\gamma\).  Exponential decay of \(w_L\) is more
-than is needed.  An exactly degenerate ground space is the special
-case \(w_L=0\).
+Write \(w_L=E_d(L)-E_1(L)\) for the width.  Assumption~1 of
+\cite{BBDF21} requires a uniform bound \(w_L\le w\) with
+\(\gamma>2w\).  We allow arbitrary \(w_L\).  The inverse-energy
+filter only needs the gap across the boundary of the band, and
+Lemma~\ref{lem:factors} proves \eqref{eq:separation} by a variational
+argument.  With the extra assumption \(w_L\le w<\gamma\),
+Appendix~\ref{app:cluster} gives an alternative proof by clustering.
 
 \subsection{An extensive penalty and its periodic dynamics}
 \label{sec:enlargement}
@@ -552,29 +641,46 @@ polynomial ambient norms, such that
 \[
  [Q-K_--K_+,P]\eqL0.
 \]
-\item The low-energy-sector clustering estimate
-\eqref{eq:groundcluster} holds for bounded neutral ambient operators
-supported in \(S_-,S_+\).
+\item The separation property \eqref{eq:separation} holds.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Appendices~\ref{app:locality} and \ref{app:filters} prove these
-statements.  For the first assertion, use Lemma~\ref{lem:macro}
+Appendices~\ref{app:locality} and \ref{app:filters} prove the
+first three assertions.  For the first, use Lemma~\ref{lem:macro}
 with a smaller fixed cell buffer; comparison of physical and graph
 distances absorbs the bounded cell padding into \(2\eta L\).
 Lemma~\ref{lem:generalcomparison} preserves the band
-and the lower gap bound \(\Delta=\gamma>w\) in the enlarged
+and the lower gap bound \(\Delta=\gamma\) in the enlarged
 sector.  The densities, local approximants, currents, and dynamics
 preserve both spin numbers, so spectral filters of neutral operators
 connect only states in the selected sector.  A grand-canonical gap
 is unnecessary.  The inverse-energy filter handles transitions
-between \(P\) and its complement.  The clustering filter vanishes
-on all intraband differences, whose magnitudes are at most \(w\).
-Thus its projection identities remain exact when the band is split.
-Ambient norm bounds supply locality; the sector estimate
+between \(P\) and its complement, regardless of the energies
+within \(P\).  Ambient norm bounds supply locality.  The sector estimate
 \(\norm{Q_X|_{\HH_{\bm n}}}\le CL^2\) controls algebraic errors
 involving charges.  The larger polynomial current norms do not change
 the \(O(L^{-\infty})\) error class used in the index proof.
+
+For the fourth assertion, approximate \(G=H_b\) by \(G_{\rm loc}\)
+by replacing the densities of \(H\) and \(N_0\) by their local
+approximants of radius \(L_x/32\).  Equations~\eqref{eq:happrox}
+and \eqref{eq:tails} give, for every \(k\),
+\begin{equation}\label{eq:staticcut}
+ \norm{G-G_{\rm loc}}\le C_k L^2(1+\mu_M)(1+L_x/32)^{-k}.
+\end{equation}
+Thus \(\norm{G-G_{\rm loc}}=O(L^{-\infty})\) since \(\mu_M=O(L^2)\).
+Each ball misses at least one of \(S_-,S_+\).  The changes of
+each local term under conjugation by the two unitaries thus add
+exactly, since the factors commute and one commutes with the term.
+Writing \(\delta_V(G)=V^\dagger G V-G\), integration gives
+\[
+ \delta_{V_-V_+}(G_{\rm loc})=
+ \delta_{V_-}(G_{\rm loc})+\delta_{V_+}(G_{\rm loc}).
+\]
+Replacing \(G_{\rm loc}\) by \(G\) costs at most
+\(4\norm{G-G_{\rm loc}}\) in this identity.  Now apply
+Lemma~\ref{lem:factors} in the selected sector, using
+\(\norm G=O(L^4)\) and Lemma~\ref{lem:generalcomparison}.
 \end{proof}
 
 For a unitary moving physical supports by a uniformly bounded
@@ -880,7 +986,7 @@ In particular, \(d_{\bm n}=0\) whenever
 \end{corollary}
 \begin{proof}
 Let \(E_1\le E_2\le\cdots\) be the energies of the fixed-\(N\)
-all-LLL sector, with band constants \(w\) and \(\gamma>w\).
+all-LLL sector, with gap bound \(\gamma>0\) above \(E_d\).
 
 The density in Definition~\ref{def:local} is neutral in each spin, so
 \(H_{\mathrm{LLL}}\) is reduced by the fixed-spin parts of the
@@ -892,10 +998,10 @@ least \(E_{d+1}\).
 
 Fix a sector with \(d_{\bm n}>0\).  Its lowest energy
 \(E_0(\bm n)\) lies in \([E_1,E_d]\), so \(P_{\bm n}\) projects onto
-its lowest \(d_{\bm n}\) states.  Their width is at most
-\(E_d-E_1\le w\), and the next eigenvalue in the sector is at least
+its lowest \(d_{\bm n}\) states.  Their highest energy is at
+most \(E_d\), and the next eigenvalue in the sector is at least
 \(E_{d+1}\ge E_d+\gamma\).  Thus Assumption~\ref{ass:band} holds in
-this sector, with rank \(d_{\bm n}\) and the same \(w\) and
+this sector with rank \(d_{\bm n}\) and the same gap bound
 \(\gamma\).  Lemma~\ref{lem:generalcomparison} preserves this band
 using the same \(\mu_M\) in every spin sector: its norm comparison
 is uniform in the populations, including saturated ones.
@@ -923,9 +1029,9 @@ gives
 Let the Hamiltonians of Definition~\ref{def:local} be invariant
 under common magnetic translation.  In the full all-LLL sector
 of fixed total particle number \(N=N_\up+N_\dn\), suppose
-the lowest \(d\) states satisfy Assumption~\ref{ass:band}:
-\(d\) is fixed, their width is at most \(w\), and the gap above
-them is at least \(\gamma>w\).  Let \(P\) be the spectral
+the lowest \(d\) states satisfy Assumption~\ref{ass:band} with
+fixed \(d\) and a uniform gap \(\gamma>0\) above \(E_d\).
+Let \(P\) be the spectral
 projection onto this band, including all its spin sectors.
 Assume an ambient unitary \(\mathcal R\) preserves the all-LLL
 subspace, commutes with the interaction, and exchanges the two spin numbers:
@@ -999,8 +1105,8 @@ In Theorem~\ref{thm:spinexchange}, suppose \(H_{\mathrm{LLL}}\) is
 every vector in \(\Ran P\) has total spin zero.  In particular
 \(N\) is even, \(\Ran P\) lies in the balanced sector
 \(n_\up=n_\dn=N/2\), and \(P\) is the low-energy band projection of
-that sector for the same energy window, with the same rank, width
-bound, and gap.
+that sector for the same energy window, with the same rank and
+gap bound.
 \end{corollary}
 \begin{proof}
 The total spin operators
@@ -1035,8 +1141,7 @@ allows extensively polarized sectors with
 Let \(H_{\mathrm{LLL}}\) satisfy Definition~\ref{def:local}, and let
 it be \(\mathrm{SU}(2)\)-invariant and invariant under common
 magnetic translation.  In the all-LLL sectors of total number \(N\),
-fix \(d\), and
-suppose \(w_L=E_d(L)-E_1(L)\to0\).  Suppose also that, for all
+fix \(d\).  Suppose that, for all
 sufficiently large tori, \(\bm S^2\) does not vanish on the spectral
 subspace of eigenvalues at most \(E_d(L)\).  Then
 \[
@@ -1045,8 +1150,7 @@ subspace of eigenvalues at most \(E_d(L)\).  Then
 \end{corollary}
 \begin{proof}
 Otherwise some subsequence has \(E_{d+1}-E_d\ge\gamma_0>0\).
-Choose a fixed \(w<\gamma_0\) bounding \(w_L\) eventually along
-it.  Assumption~\ref{ass:band} then holds there, and \(P\) is the
+Assumption~\ref{ass:band} holds there, and \(P\) is the
 spectral projection for eigenvalues at most \(E_d\).  The
 \(\mathrm{SU}(2)\) symmetry supplies the exchange unitary of
 Theorem~\ref{thm:spinexchange}.  Corollary~\ref{cor:singlet},
@@ -1060,9 +1164,9 @@ the gap above it closes.  For odd \(N\) every state has
 half-integer spin, so an \(\mathrm{SU}(2)\)-invariant Hamiltonian in
 this class has no uniformly gapped low-energy band of bounded rank
 at odd particle number.  This is analogous to a
-Lieb--Schultz--Mattis statement.  It does not apply to a fully
-polarized lowest multiplet with \(S=N/2\), whose dimension \(N+1\)
-is unbounded.
+Lieb--Schultz--Mattis statement.  When \(N\to\infty\), a fully
+polarized lowest multiplet with \(S=N/2\) has unbounded dimension
+\(N+1\) and lies outside the fixed-rank hypothesis.
 
 \subsection{Special cases and the gap obstruction}
 
@@ -1080,61 +1184,27 @@ Fix a rational limiting filling \(\nu=p/q\) and either the
 balanced-sector or the full spin-exchange-symmetric setting.
 Retain the boundedness, rapid physical locality, and symmetry
 hypotheses, but do not assume a uniform spectral gap.
-For a fixed \(d\) with \(b_\nu\nmid d\), suppose the widths
-\(w_L=E_d(L)-E_1(L)\) are uniformly bounded, and write
-\(\gamma_L=E_{d+1}(L)-E_d(L)\).  Then
-\begin{equation}\label{eq:gapwidthobstruction}
- \limsup_{L\to\infty}(\gamma_L-w_L)\le0.
-\end{equation}
-In particular, if \(w_L\to0\), then
+For fixed \(d\) with \(b_\nu\nmid d\), one has
 \begin{equation}\label{eq:gapobstruction}
- E_{d+1}(L)-E_d(L)\longrightarrow0,
- \qquad E_{d+1}(L)-E_1(L)\longrightarrow0.
+ \gamma_L=E_{d+1}(L)-E_d(L)\longrightarrow0 .
 \end{equation}
+If also \(w_L\to0\), then \(E_{d+1}(L)-E_1(L)\to0\).
 \end{corollary}
 \begin{proof}
-If \eqref{eq:gapwidthobstruction} failed, some subsequence would
-satisfy \(\gamma_L-w_L\ge\delta>0\).  By boundedness, pass to a
-further subsequence with \(w_L\to w_*\ge0\).  Eventually on it,
-\[
- w_L\le w_*+\delta/4=:w,\qquad
- \gamma_L\ge w_*+3\delta/4\ge\gamma:=w_*+\delta/2>w.
-\]
-Assumption~\ref{ass:band} then holds with fixed constants, and
-the corresponding divisibility theorem gives \(b_\nu\mid d\),
-a contradiction.  If \(w_L\to0\), nonnegativity of
-\(\gamma_L\) gives \(\gamma_L\to0\).  Adding \(w_L\) proves
-the second limit in \eqref{eq:gapobstruction}.
+Otherwise some subsequence has \(\gamma_L\ge\gamma>0\).  Along it,
+Assumption~\ref{ass:band} holds, and Corollary~\ref{cor:rational}
+or Theorem~\ref{thm:spinexchange} gives \(b_\nu\mid d\), a
+contradiction.  The last assertion follows by adding \(w_L\)
+to \(\gamma_L\).
 \end{proof}
 
-At balanced half filling, a Hamiltonian in the stated class with
-exactly ten ground states at any common energy \(E_1(L)\) has
-\(d=10\), \(w_L=0\), and hence \(E_{11}(L)-E_1(L)\to0\).
-For zero-energy ground states this reads \(E_{11}(L)\to0\).
-No sign assumption or energy comparison with other particle-number
-sectors is required.
-The same obstruction applies to a proposed rank-ten band with
-exponentially small, or merely vanishing, splitting.  Spectral
-counting is a separate input; no assertion about that count is
-used or proved in this note.
-
-It is essential to distinguish these two uses of \(d\).
-Ten exact zero modes alone do not exclude a larger isolated
-low-energy band: additional positive-energy states could tend
-to zero and produce a band of rank twelve, sixteen, or another
-multiple of four.  The conclusion from the exact zero-mode
-count alone is \(E_{11}\to0\).  To exclude a uniformly gapped
-phase with a finite quasi-degenerate low-energy sector by this
-argument, one must identify the rank of that entire sector and
-show that it violates the divisor, or otherwise exclude all
-such larger bands.
-
-When both common magnetic translations are symmetries, the exact
-algebra at \(\nu=1/2\) requires only \(2\mid d\), which is
-compatible with ten zero modes.  The additional band constraint
-\(4\mid d\) contradicts a uniform gap above a rank-ten band
-whose width vanishes.  This identifies both the gap assumption
-used for contradiction and the spectral sector to which it applies.
+At balanced half filling, this rules out a uniform gap after
+the tenth state even if the first ten energies spread apart.
+If the ten states are ground states of energy zero, it gives
+\(E_{11}\to0\).  A larger isolated low-energy band of rank
+twelve, sixteen, or another multiple of four remains possible.
+With both magnetic translations, the exact algebra alone gives
+only \(2\mid d\), which allows a rank-ten band.
 
 The distinction for even \(p\) is necessary even for a
 spin-singlet ground state.  For example, at \(\nu=2\) the
@@ -1148,6 +1218,99 @@ sector itself has no orthogonal states.  Thus a universal
 claim \(2q\mid d\) would already fail at \(p=2,q=1,d=1\),
 whereas \eqref{eq:generaldivisor} gives the correct divisor one.
 
+\subsection{Quantitative gap bounds}\label{sec:rates}
+
+\begin{theorem}[Gap at a rank violating divisibility]\label{thm:rates}
+Let \(H\) satisfy Definition~\ref{def:local} and be invariant under
+common magnetic translation.  Fix \(d\) and consider the sizes
+at which one of the following conditions holds in the indicated
+all-LLL sector:
+\begin{enumerate}
+\item In a fixed spin-number sector,
+\(M\nmid dn_\sigma\) for at least one spin.
+\item At fixed total number with the spin-exchange symmetry of
+Theorem~\ref{thm:spinexchange}, \(2M\nmid dN\).
+\end{enumerate}
+Assume the sector has at least \(d\) states.  Along these sizes,
+for every \(\epsilon>0\),
+\begin{equation}\label{eq:rapidrate}
+ E_{d+1}-E_d=o(L^{-1+\epsilon}).
+\end{equation}
+If the approximants in \eqref{eq:happrox} satisfy
+\(\norm{h_R-h_R^{(r)}}\le Ce^{-ar}\) for some \(a>0\), then
+\begin{equation}\label{eq:exprate}
+ E_{d+1}-E_d=O\!\left(\frac{\log L}{L}\right).
+\end{equation}
+There is no hypothesis on \(E_d-E_1\).
+\end{theorem}
+
+\begin{proof}
+The proof for fixed spin numbers is given in Appendix~\ref{app:rates}.
+For the second case it suffices to consider sizes with
+\(E_{d+1}>E_d\).  Decompose \(P\) into its spin sectors as in
+Corollary~\ref{cor:spinresolved}.  If every occupied sector had
+\(M\mid d_{\bm n}n_\up\), summing and using spin exchange would give
+\(dN/(2M)=\Tr(PN_\up)/M\in\mathbb Z\).  Some sector thus violates
+\(M\mid d_{\bm n}n_\up\) at its own rank \(d_{\bm n}\).
+The gap after that rank is at least the full gap.  Along any
+subsequence violating the asserted rate one can pass to a further
+subsequence with \(d_{\bm n}\) constant in \(\{1,\ldots,d\}\),
+contradicting the first case.
+\end{proof}
+
+If \(N/M\to p/q\) and \(b_\nu\nmid d\), then \(dN/(2M)\)
+converges to a noninteger.  Thus in either setting of
+Corollary~\ref{cor:gapobstruction} the corresponding condition
+of Theorem~\ref{thm:rates} holds at every sufficiently large size.
+
+\subsection{The Haldane--Rezayi hollow-core Hamiltonian}
+
+We use the spin-independent \(V_1\) pseudopotential in the
+normalization of \cite[Theorem~4.2]{HRtorus}.  In terms of the
+evaluation vectors of \eqref{eq:tails}, its local form is
+\begin{align}
+ H_{\rm HR}&=8\pi\int_{\TT_L}
+       \sum_{\nu=+,0,-} B_\nu(R)^\dagger B_\nu(R)\dd R,
+       \label{eq:HRham}\\
+ B_\nu(R)&=\sum_{\sigma,\sigma'}\overline{\chi^\nu_{\sigma\sigma'}}
+       a_{\sigma'}(e_R)a_\sigma(g_R). \notag
+\end{align}
+The nonzero triplet coefficients are
+\(\chi^+_{\up\up}=\chi^-_{\dn\dn}=1\) and
+\(\chi^0_{\up\dn}=\chi^0_{\dn\up}=1/\sqrt2\).
+Each \(B_\nu\) removes a definite number of particles of each spin,
+so \(B_\nu^\dagger B_\nu\) is neutral.  The common magnetic translation commutes with
+the covariant derivatives.  The translated evaluation and derivative
+vectors acquire the same phase, which cancels in the pair square.
+Integration thus gives translation invariance.  Truncating both
+test vectors to \(B_r(R)\) and using \eqref{eq:tails} and the CAR
+gives a uniformly bounded density with approximation error
+\(Ce^{-cr^2}\).
+
+\begin{corollary}[Haldane--Rezayi gap]\label{cor:HRgap}
+For even \(N\), let \(M=2N\) and \(n_\up=n_\dn=N/2\).
+On rectangular tori of bounded aspect ratio the eigenvalues of
+\eqref{eq:HRham} in this sector satisfy
+\begin{equation}\label{eq:HRrate}
+ 0=E_1=\cdots=E_{10}<E_{11}=E_{12}
+       =O\!\left(\frac{\log N}{\sqrt N}\right).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The Hamiltonian is positive.  The separate zero-mode theorem
+\cite[Theorem~2.10(iii)]{HRtorus} gives exactly ten zero modes in
+this sector.  Since \(10n_\up/M=5/2\), \eqref{eq:exprate} at
+\(d=10\) bounds \(E_{11}-E_{10}=E_{11}\) by \(O((\log L)/L)\).
+Now \(L_xL_y=4\pi N\) and the aspect ratio bounds give
+\(L\asymp\sqrt N\).  The same covariance argument for \(t_y\)
+gives the second common translation symmetry.  Proposition~\ref{prop:COM}
+then gives even multiplicity of each eigenvalue, in particular
+\(E_{11}=E_{12}\).
+\end{proof}
+
+The zero-mode count is the model-specific spectral input.  The
+estimate concerns the gap above those ten states and leaves open
+a uniform gap above a larger band.
 
 \section{Proof of the index theorem}\label{sec:proof}
 
@@ -1155,38 +1318,62 @@ We work on \(\HH_{\bm n}\) when manipulating charges, and continue
 to use ambient supports for local unitaries.  On this sector all
 charges and their bounded perturbations have polynomial norms.
 The proof uses the rank and approximate invariance of \(P\),
-the dressing identity, and clustering.  It never requires the
+the dressing identity, and \eqref{eq:separation}.  It never requires the
 Hamiltonian to be a scalar on \(\Ran P\).
 Every error below is uniform for \(0\le\phi\le2\pi\).
 
 \subsection{Approximate invariant subspaces}
 
-\begin{lemma}[Separated factors]\label{lem:factors}
-Let \(V_\pm\) be neutral ambient unitaries supported in \(S_\pm\).
-If \([V_-V_+,P]\eqL0\) and \eqref{eq:groundcluster} holds, then
-\([V_\pm,P]\eqL0\).
+We first give a sufficient condition for \eqref{eq:separation}
+which uses the ordering of the energies.  Write
+\(\delta_V(G)=V^\dagger G V-G\).
+
+\begin{lemma}[Variational separation of the factors]\label{lem:factors}
+Let \(G\) be bounded and self-adjoint on the selected sector with
+polynomial norm.  Let \(P\) project onto its lowest \(d\) states,
+and let \(g>0\) bound the gap above them from below, with
+\(g^{-1}\) at most polynomial in \(L\).  Suppose the neutral
+unitaries \(V_\pm\) obey
+\begin{equation}\label{eq:additive}
+ \delta_{V_-V_+}(G)\eqL\delta_{V_-}(G)+\delta_{V_+}(G).
+\end{equation}
+Then \([V_-V_+,P]\eqL0\) implies \([V_\pm,P]\eqL0\).
 \end{lemma}
 \begin{proof}
-Write \(V=V_+V_-\); the factors commute.  For every unit vector
-\(\psi\in\Ran P\), approximate invariance gives
-\(\norm{PV\psi}\ge1-\epsL\).  Clustering gives
+Let \(\lambda_d\) denote the highest band energy of \(G\).
+For any sector unitary \(V\), put \(R=VPV^\dagger\) and
 \[
- PV_+V_-P\eqL PV_+PV_-P.
+ \mathcal E(V)=\Tr\bigl(P\delta_V(G)\bigr)
+             =\Tr\bigl((G-\lambda_d)(R-P)\bigr).
 \]
-Here the order of supports is reversed relative to
-\eqref{eq:groundcluster}; the required estimate follows from
-\[
- \norm{PV_+(1-P)V_-P}
- =\norm{PV_-^\dagger(1-P)V_+^\dagger P}=O(L^{-\infty}).
-\]
-Since \(\norm{PV_+P}\le1\), it follows that
-\(\norm{PV_-\psi}\ge1-\epsL\).
-Consequently \(\norm{(1-P)V_-P}=\epsL\).
-Apply the same argument to \(V^\dagger\), reordering its
-separated factors, to get
-\(\norm{(1-P)V_-^\dagger P}=\epsL\).
-These are the two off-diagonal blocks of \([V_-,P]\).
-Interchanging the two signs proves the other assertion.
+Here \(\Tr R=\Tr P=d\).  Splitting the last trace into its two
+diagonal blocks gives
+\begin{align*}
+ \mathcal E(V)
+ &=\Tr\bigl(P(\lambda_d-G)P(P-PRP)\bigr)\\
+ &\quad+\Tr\bigl((1-P)(G-\lambda_d)(1-P)R\bigr)\\
+ &\ge g\,\Tr\bigl((1-P)R\bigr).
+\end{align*}
+The first trace is nonnegative since both factors are positive.
+In the second, \(G-\lambda_d\ge g\) on the complement.
+Since \(\Tr((1-P)R)=\norm{(1-P)VP}_{\rm HS}^2\), this lower bound
+controls transitions out of the band.  The two off-diagonal blocks
+of \(V\) have equal squared
+Hilbert--Schmidt norm \(d-\norm{PVP}_{\rm HS}^2\).
+Also \(R-P=[V,P]V^\dagger\) has rank at most \(2d\).
+We obtain
+\begin{equation}\label{eq:variational}
+ \frac{g}{2}\norm{[V,P]}_{\rm HS}^2
+ =g\norm{(1-P)VP}_{\rm HS}^2
+ \le\mathcal E(V)\le 2d\norm G\,\norm{[V,P]} .
+\end{equation}
+The upper bound uses \(\mathcal E(V)=\Tr(G(R-P))\).
+Hence \(\mathcal E(V_-V_+)=O(L^{-\infty})\).  Taking the
+trace against \(P\) in \eqref{eq:additive} shows that the sum
+of the two nonnegative costs \(\mathcal E(V_\pm)\) is
+\(O(L^{-\infty})\).  The lower bound in \eqref{eq:variational}
+now proves both assertions, uniformly whenever the errors in
+the hypotheses are uniform.
 \end{proof}
 
 \begin{lemma}[Compression of an almost invariant unitary]\label{lem:polar}
@@ -1241,7 +1428,7 @@ Set
 \end{equation}
 The commuting spatial decomposition gives \(Z=Z_-Z_+\).
 Equation~\eqref{eq:dressedfacts} gives \([Z,P]\eqL0\).
-Lemma~\ref{lem:factors} therefore implies
+The separation property \eqref{eq:separation} therefore implies
 \begin{equation}\label{eq:Zpreserve}
  [Z_\pm(\phi),P]\eqL0.
 \end{equation}
@@ -1250,17 +1437,18 @@ Similarly, since \(Q_m\) is integer-valued,
  e^{2\pi\ii\bar Q}
    =e^{2\pi\ii\bar Q_-}e^{2\pi\ii\bar Q_+}.
 \]
-Another application of Lemma~\ref{lem:factors} yields
+Another application of \eqref{eq:separation} yields
 \begin{equation}\label{eq:Vpreserve}
  [e^{2\pi\ii\bar Q_\pm},P]\eqL0.
 \end{equation}
 
 \subsection{A formula for the determinant}
 
-On the \(d\)-dimensional space \(\Ran P\), set
+Define \(D_-\) on the selected sector and compress \(Z_-\)
+to the \(d\)-dimensional space \(\Ran P\):
 \[
- \mathcal Z_-(\phi)=PZ_-(\phi)P,\qquad
- D_-=\bar Q_-^U-\bar Q_-=T_--K_-^U+K_-.
+ D_-=\bar Q_-^U-\bar Q_-=T_--K_-^U+K_-,\qquad
+ \mathcal Z_-(\phi)=PZ_-(\phi)P|_{\Ran P}.
 \]
 By \eqref{eq:Zpreserve}, \(\mathcal Z_-\) is uniformly close to
 a unitary and hence invertible, with uniformly bounded inverse.
@@ -1860,7 +2048,7 @@ sector, where the regional charge is bounded.
 
 \subsection{The inverse-energy filter}
 
-Let \(\Delta=\gamma>w\) be the gap bound retained by
+Let \(\Delta=\gamma>0\) be the gap bound retained by
 Lemma~\ref{lem:generalcomparison}.  In the selected number sector,
 \(H_b\) has band energies in \([E_1-\mu_MN,E_d-\mu_MN]\),
 with the same width and gap.  Write \(\tau_t=\tau_t^{H_b}\).
@@ -1962,10 +2150,13 @@ for \(K_\pm=K_\pm^{(r)}\).  A magnetic translation moves their
 supports by \(\delta=O(L^{-1})\), leaving ample margin inside
 \(B_\pm\); its conjugates supply \(K_\pm^U\).
 
-\subsection{Clustering across the low-energy projection}
+\subsection{Clustering under an additional width bound}\label{app:cluster}
 
-We give a filter proof that uses a gap only in the selected
-sector.  Choose \(\vartheta\in C^\infty(\mathbb R)\) with
+This subsection gives an alternative sufficient condition for
+\eqref{eq:separation}.  Only here assume \(w_L\le w<\Delta\)
+for a size-independent \(w\).  The variational argument and the
+gap bounds in Theorem~\ref{thm:rates} do not use this assumption.
+Choose \(\vartheta\in C^\infty(\mathbb R)\) with
 \[
  \vartheta(\omega)=1\quad(\omega\le-\Delta),\qquad
  \vartheta(\omega)=0\quad\bigl(\omega\ge-(w+\Delta)/2\bigr).
@@ -2038,8 +2229,32 @@ All support and volume factors have been absorbed using the uniform
 \(O(L^2)\) cell count in Lemma~\ref{lem:macro}.  The estimate
 also holds for bounded local von Neumann algebra operators, including
 regional-charge exponentials: the propagation proof uses only bounded
-local operators and commuting disjoint even algebras.  For \(S_-,S_+\)
-this is exactly \eqref{eq:groundcluster}.
+local operators and commuting disjoint even algebras.
+
+For \(S_-,S_+\) the bound \eqref{eq:clusterbound} implies
+\eqref{eq:separation} directly.  To see the implication,
+take neutral unitaries \(V_\pm\) in these strips with
+\([V_-V_+,P]\eqL0\).
+The factors commute, so write \(V=V_+V_-\).  For every unit vector
+\(\psi\in\Ran P\), approximate invariance gives
+\(\norm{PV\psi}\ge1-\epsL\).  Clustering gives
+\[
+ PV_+V_-P\eqL PV_+PV_-P.
+\]
+Here the order of supports is reversed relative to
+\eqref{eq:clusterbound}.  The required estimate follows from
+\[
+ \norm{PV_+(1-P)V_-P}
+ =\norm{PV_-^\dagger(1-P)V_+^\dagger P}=O(L^{-\infty}).
+\]
+Since \(\norm{PV_+P}\le1\), it follows that
+\(\norm{PV_-\psi}\ge1-\epsL\).
+Consequently \(\norm{(1-P)V_-P}=\epsL\).
+Apply the same argument to \(V^\dagger\), reordering its
+separated factors, to get
+\(\norm{(1-P)V_-^\dagger P}=\epsL\).
+Taking the adjoint in the latter estimate controls the other off-diagonal block of \([V_-,P]\).
+Interchanging the two signs proves the other assertion.
 
 \subsection{Bookkeeping for sector-bounded charges}
 
@@ -2054,14 +2269,167 @@ restriction, for example
  \le2n_\up\norm{E|_{\HH_{\bm n}}}
 \]
 for neutral \(E\).
-Their exponentials, on the other hand, are ambient local
-unitaries of norm one; these are the operators to which the
-clustering and separated-factor arguments are applied.
-Bounded perturbations of a local charge are self-adjoint on
-its domain and have local unitary exponentials.
+Their exponentials are ambient local unitaries of norm one.
+These are the operators to which \eqref{eq:separation} is applied.
+A bounded self-adjoint perturbation supported in the same region
+leaves the charge self-adjoint on its domain and its unitary
+exponentials local.
 Thus no step applies a Lieb--Robinson estimate with an
 unbounded ambient observable, and no step regards a global
 particle-number compression as a local operation.
+
+\section{Proof of the quantitative gap bounds}\label{app:rates}
+
+\subsection{Reduction to dressing at a size-dependent gap}
+
+We prove the first case of Theorem~\ref{thm:rates}.  Consider a
+sequence violating divisibility for one spin.  Relabel the spins
+if necessary.  Sizes with \(\gamma_L=0\) already satisfy the
+estimates.  At the remaining sizes put
+\[
+ g=\min(1,\gamma_L),\qquad \mu_M=2C_HM+2,\qquad G=H_b=H-\mu_MN_0 .
+\]
+The comparison in Lemma~\ref{lem:generalcomparison} places all
+spectator blocks at least two units above the band in the selected
+sector, so \(g\) bounds the gap of \(G\) from below.  This includes
+the convention \(\gamma_L=+\infty\) when the band exhausts the
+all-LLL sector.  In both contradiction arguments below \(1/g\)
+is polynomially bounded.
+
+The static approximation \eqref{eq:staticcut} and
+Lemma~\ref{lem:factors} still give \eqref{eq:separation}.
+The currents of Lemma~\ref{lem:currents} still have norm \(O(L^3)\),
+since \(\mu_M=O(M)\).  It remains to find self-adjoint neutral
+dressings with polynomial norms, supported in the strips of radius
+\(L_x/64\), for which
+\begin{equation}\label{eq:scaledgoal}
+ [Q-K_--K_+,P]\eqL0.
+\end{equation}
+Indeed, magnetic translation then supplies all other data in
+Assumption~\ref{ass:index}.  Theorem~\ref{thm:index} and the
+strip trace calculation in Theorem~\ref{thm:filling} give
+\(\dist(dn_\up/M,\mathbb Z)=O(L^{-\infty})\), contradicting the
+lower bound \(1/M\) on this sequence.  This invocation of the
+abstract index theorem uses the estimates proved along the sequence,
+without assuming a size-independent gap.
+
+For a real filter \(W_L\) write
+\[
+ K_\pm^\infty=\int_{\mathbb R}W_L(t)\tau_t^G(J_\pm)\dd t,
+ \qquad K^\infty=K_-^\infty+K_+^\infty .
+\]
+Suppose the approximation of Lemma~\ref{lem:macro} holds up to
+time \(T\), with \(\norm{W_L}_1\) polynomially bounded and
+\(\int_{|t|>T}|W_L(t)|\dd t=O(L^{-\infty})\).
+Use the nested strips of Appendix~\ref{app:filters} to define
+\[
+ K_\pm=\int_{-T}^T W_L(t)G_{\pm,L_x/64}(t)\dd t.
+\]
+These local operators have norm at most \(CL^3\norm{W_L}_1\), and
+\[
+ \norm{K_\pm^\infty-K_\pm}
+ \le \norm{W_L}_1\, O(L^{-\infty})
+      +CL^3\int_{|t|>T}|W_L(t)|\dd t=O(L^{-\infty}).
+\]
+Thus it suffices to check the time interval, the filter bounds,
+and \([Q-K^\infty,P]\eqL0\).
+
+\subsection{Rapidly decaying localization errors}
+
+Fix \(0<\epsilon<1\).  If \eqref{eq:rapidrate} fails, then
+\(g\ge cL^{-1+\epsilon}\) on a subsequence for some \(c>0\).
+In \eqref{eq:dynamicsapprox} take
+\[
+ \ell=L^{\epsilon/3},\qquad T=L^{1-2\epsilon/3},\qquad r=\eta L .
+\]
+For fixed \(\eta>0\), the first term divided by \(\norm A\) is
+bounded by \(C_k L^2 T\ell^{-k}\) for every \(k\).  The second
+has a polynomial prefactor times
+\[
+ \exp\!\left(vL^{1-2\epsilon/3}
+             -(\eta/2)L^{1-\epsilon/3}\right).
+\]
+Both errors are \(O(L^{-\infty})\).  The \(N_0\) evolution still
+has reduced time of magnitude at most \(\pi\), so the composition
+in Lemma~\ref{lem:macro} works up to \(T\).
+
+Use the filter \(W_1\) of \eqref{eq:Wexplicit} with \(\Delta=1\)
+and put \(W_L(t)=W_1(gt)\).  Then
+\[
+ \ii\omega\widehat W_L(\omega)=1\quad (|\omega|\ge g),\qquad
+ \norm{W_L}_1=g^{-1}\norm{W_1}_1,\qquad
+ \int_{|t|>T}|W_L(t)|\dd t\le C_m g^{-1}(gT)^{-m}.
+\]
+The last estimate holds for every \(m\), and \(gT\ge cL^{\epsilon/3}\).
+The off-diagonal identity \eqref{eq:dressingexact} is exact.
+This proves \eqref{eq:scaledgoal} and yields the required contradiction.
+The estimate for \(0<\epsilon<1\) implies it for all \(\epsilon>0\).
+
+\subsection{Exponentially decaying localization errors}
+
+If \eqref{eq:exprate} fails, pass to a subsequence with
+\(gL/\log L\to\infty\).  We first extend the propagation estimate
+to \(T=c_0L\) for sufficiently small fixed \(c_0>0\).
+The shell norms in Appendix~\ref{app:locality} are now bounded
+by \(Ce^{-a n}\).  A shell meeting cells \(x,y\) has
+\(n\ge c\,d(x,y)-1\) and at most \(C(1+n)^2\) possible centers.
+Consequently the full interaction satisfies \eqref{eq:Fbound}
+with \(F(r)=e^{-a' r}(1+r)^{-4}\) for some \(a'>0\).
+The chain proof of Lemma~\ref{lem:LR} applies without any range cutoff.
+
+For a buffer \(r=\eta L\), the omitted terms of diameter at least
+\(r/2\) in the restricted evolution have total norm at most
+\(CV_Le^{-c r}\) by exponential shell decay.  All other omitted
+terms are at distance at least \(r/2\) from \(X\).
+Writing \(H_{X^{(r)}}\) for the restriction of the full interaction,
+the Duhamel comparison of \eqref{eq:dynamicsapprox} gives
+\[
+ \norm{\tau_t^H(A)-\tau_t^{H_{X^{(r)}}}(A)}
+ \le C\norm A\,V_L |t|
+ \left(e^{-c r}+|X|e^{v|t|-a'r/2}\right).
+\]
+Choose \(c_0\) so that \(vc_0<a'\eta/2\) for the smallest fixed
+cell buffer needed in the nested strips.  After composing with
+the bounded-time \(N_0\) approximation, the required error is
+\(O(L^{-\infty})\) uniformly for \(|t|\le T\).
+
+For this time interval we allow a small error in the inverse-energy
+identity.  Set \(b=g/T\) and use the real odd filter
+\begin{equation}\label{eq:gaussianfilter}
+ W_L(t)=-\operatorname{sgn}(t)
+ \int_{|t|}^{\infty}\sqrt{\frac{b}{2\pi}}e^{-bs^2/2}\dd s,
+ \qquad W_L(0)=0 .
+\end{equation}
+Its distributional derivative is the normalized Gaussian minus
+\(\delta_0\), so \(\ii\omega\widehat W_L(\omega)=1-e^{-\omega^2/(2b)}\).
+Interchanging the integrals over \(t\) and \(s\) gives
+\[
+ \norm{W_L}_1\le C b^{-1/2},\qquad
+ \int_{|t|>T}|W_L(t)|\dd t
+ \le 2\int_T^\infty s\sqrt{\frac b{2\pi}}e^{-bs^2/2}\dd s
+ \le C b^{-1/2}e^{-bT^2/2}.
+\]
+
+For an orthonormal eigenbasis \(\psi_j\) of \(\Ran P\) with
+\(G\psi_j=\lambda_j\psi_j\), the identity
+\(J_-+J_+=\ii[G,Q]\) gives
+\[
+ (1-P)(Q-K^\infty)\psi_j
+   =(1-P)e^{-(G-\lambda_j)^2/(2b)}Q\psi_j .
+\]
+The spectral gap bounds each column.  Summing their squared norms
+and using self-adjointness yields, on the selected sector,
+\[
+ \norm{[Q-K^\infty,P]}
+ =\norm{(1-P)(Q-K^\infty)P}
+ \le \sqrt d\, n_\up e^{-g^2/(2b)} .
+\]
+This estimate is independent of the dimension of the complement.
+Both exponents \(bT^2/2\) and \(g^2/(2b)\) equal \(gT/2\), and
+\(gT/\log L\to\infty\).  Thus the time tail and the off-diagonal
+error decrease faster than every power of \(L\), while \(b^{-1/2}\)
+is polynomially bounded.  This proves \eqref{eq:scaledgoal} and
+completes the proof of Theorem~\ref{thm:rates}.
 
 \begin{thebibliography}{9}
 \bibitem{BBDF19}
@@ -2089,8 +2457,29 @@ J.\ Math.\ Phys.\ \textbf{60}, 061101 (2019),
 F.~D.~M.~Haldane,
 \emph{Many-Particle Translational Symmetries of Two-Dimensional
 Electrons at Rational Landau-Level Filling},
-Phys.\ Rev.\ Lett.\ \textbf{55}, 2095--2098 (1985),
 \href{https://doi.org/10.1103/PhysRevLett.55.2095}
-{doi:10.1103/PhysRevLett.55.2095}.
+{Phys.\ Rev.\ Lett.\ \textbf{55}, 2095--2098 (1985)}.
+
+\bibitem{HR88}
+F.~D.~M.~Haldane and E.~H.~Rezayi,
+\emph{Spin-singlet wave function for the half-integral quantum Hall effect},
+\href{https://doi.org/10.1103/PhysRevLett.60.956}
+{Phys.\ Rev.\ Lett.\ \textbf{60}, 956--959 (1988)},
+erratum \href{https://doi.org/10.1103/PhysRevLett.60.1886}
+{ibid.\ \textbf{60}, 1886 (1988)}.
+
+\bibitem{RG00}
+N.~Read and D.~Green,
+\emph{Paired states of fermions in two dimensions with breaking of
+parity and time-reversal symmetries and the fractional quantum Hall effect},
+Phys.\ Rev.\ B \textbf{61}, 10267--10297 (2000),
+\href{https://arxiv.org/abs/cond-mat/9906453}{arXiv:cond-mat/9906453}.
+
+\bibitem{HRtorus}
+A multi-agent AI team, in collaboration with B.~Bradlyn,
+\emph{The Haldane--Rezayi zero modes are not a gapped ground-state
+manifold on the torus}, preprint, 23 October 2026,
+\href{https://github.com/bbradlyn/hr-torus-proof/tree/main/papers/hr}
+{hr-torus-proof, papers/hr}.
 \end{thebibliography}
 \end{document}

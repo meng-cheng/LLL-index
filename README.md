@@ -1,0 +1,29 @@
+# A continuum charge-transport index for the lowest Landau level
+
+This project was inspired by Barry Bradlyn’s [Haldane–Rezayi torus
+project](https://github.com/bbradlyn/hr-torus-proof). In the paper cited
+as [7] in our manuscript, Bradlyn and his AI collaborators proved that
+the gap above the ten Haldane–Rezayi zero modes on the torus closes in
+the thermodynamic limit.
+
+**Our main contribution is a more streamlined proof that works directly
+in the continuum.** Both proofs use the many-body charge-transport index
+to constrain the number of low-energy states at a given filling. The
+[original proof](https://github.com/bbradlyn/hr-torus-proof/tree/main/papers/hr)
+constructs a redundant, spatially localized Parseval frame to embed the
+lowest Landau level (LLL) into a two-dimensional lattice of auxiliary
+fermionic modes. This makes standard lattice locality estimates available.
+
+We embed the LLL into the original continuum one-particle Hilbert space.
+This lets us count electrons of a given spin in a physical region of the
+torus. An energy penalty for particles outside the LLL preserves the
+low-energy spectrum. A variational argument also removes the need for a
+bound on the energy spread of the lowest states.
+
+For the Haldane–Rezayi Hamiltonian, we use the exact zero-mode count
+proved in [7] and obtain the quantitative bound
+$E_{11} = O((\log N)/\sqrt{N})$ for even particle number $N$ on
+rectangular tori of bounded aspect ratio.
+
+
+[Read the paper](main.pdf) · [LaTeX source](main.tex)
