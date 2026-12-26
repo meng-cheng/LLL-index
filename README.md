@@ -1,8 +1,9 @@
 # A continuum charge-transport index for the lowest Landau level
 
-This project was inspired by Barry Bradlyn’s [Haldane–Rezayi torus
-project](https://github.com/bbradlyn/hr-torus-proof). In the paper cited
-as [7] in our manuscript, Bradlyn and his AI collaborators proved that
+This project was inspired by Barry Bradlyn’s Haldane–Rezayi torus project
+on GitHub (<https://github.com/bbradlyn/hr-torus-proof>).
+
+In the paper cited as [7] in our manuscript, Bradlyn and his AI collaborators proved that
 the gap above the ten Haldane–Rezayi zero modes on the torus closes in
 the thermodynamic limit.
 
