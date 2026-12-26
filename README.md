@@ -7,7 +7,10 @@ the gap above the ten Haldane–Rezayi zero modes on the torus closes in
 the thermodynamic limit.
 
 **Our main contribution is a more streamlined proof that works directly
-in the continuum.** Both proofs use the many-body charge-transport index
+in the continuum.** Under the direction of M. Cheng, ChatGPT (GPT-6 Astra)
+developed the original continuum proof in early November 2026.
+
+Both proofs use the many-body charge-transport index
 to constrain the number of low-energy states at a given filling. The
 [original proof](https://github.com/bbradlyn/hr-torus-proof/tree/main/papers/hr)
 constructs a redundant, spatially localized Parseval frame to embed the
@@ -24,6 +27,5 @@ For the Haldane–Rezayi Hamiltonian, we use the exact zero-mode count
 proved in [7] and obtain the quantitative bound
 $E_{11} = O((\log N)/\sqrt{N})$ for even particle number $N$ on
 rectangular tori of bounded aspect ratio.
-
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex)
